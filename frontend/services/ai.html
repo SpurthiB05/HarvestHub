@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Disease Detection</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+<div class="sidebar">
+<h2>🌾 Farmer</h2>
+<a href="farmer.html">Dashboard</a>
+<a href="#">AI Disease</a>
+<a href="index.html">Logout</a>
+</div>
+
+<div class="main">
+<h1>AI Crop Disease Detection</h1>
+
+<div class="stat-box">
+<h3>Upload Crop Leaf Image</h3>
+
+<input type="file" id="leafImage" accept="image/*">
+<br><br>
+<button onclick="checkDisease()">Analyze</button>
+
+<div id="result" style="margin-top:20px;"></div>
+
+</div>
+</div>
+</div>
+
+<script>
+async function checkDisease(){
+
+    const fileInput = document.getElementById("leafImage");
+    const file = fileInput.files[0];
+
+    if(!file){
+        alert("Please upload an image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", file);
+
+    const res = await fetch("http://127.0.0.1:5000/api/ai/disease",{
+        method:"POST",
+        body: formData
+    });
+
+    const data = await res.json();
+
+    document.getElementById("result").innerHTML = `
+        <h3>Disease: ${data.disease}</h3>
+        <p>Confidence: ${data.confidence}</p>
+        <p>Treatment: ${data.treatment}</p>
+        <p>Image Size: ${data.image_size}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

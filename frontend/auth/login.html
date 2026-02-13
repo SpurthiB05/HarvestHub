@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - HarvestHub</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-body">
+
+<div class="auth-container">
+
+    <div class="auth-left">
+        <h1>🌾 HarvestHub</h1>
+        <p>AI Powered Smart Agriculture Platform</p>
+    </div>
+
+    <div class="auth-card">
+        <h2>Login</h2>
+
+        <select id="role">
+            <option value="farmer">Login as Farmer</option>
+            <option value="buyer">Login as Buyer</option>
+        </select>
+
+        <input id="email" placeholder="Email Address">
+        <input id="password" type="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p class="auth-link">
+            Don’t have an account?
+            <a href="/auth/register.html">Register here</a>
+        </p>
+    </div>
+
+</div>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

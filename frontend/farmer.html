@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("user_id")){
+window.location.href="/auth/login.html";
+}
+</script>
+
+<h2>Farmer Dashboard</h2>
+
+<div class="dashboard-container">
+
+<div class="upload-section">
+<h3>Upload New Crop</h3>
+<input id="crop" placeholder="Crop Name">
+<input id="price" placeholder="Price">
+<input id="quantity" placeholder="Quantity">
+<input id="location" placeholder="Location">
+<button onclick="addCrop()">Upload</button>
+</div>
+
+<div class="products-section">
+<h3>Your Crops</h3>
+<div id="cropList" class="product-grid"></div>
+</div>
+
+</div>
+
+<button onclick="logout()">Logout</button>
+
+<script src="/js/farmer.js"></script>
+<script src="/js/main.js"></script>
+
+</body>
+</html>

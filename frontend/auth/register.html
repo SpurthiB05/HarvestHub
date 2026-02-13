@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register - HarvestHub</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🌾 HarvestHub</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/auth/login.html">Login</a>
+    </nav>
+</header>
+
+<div class="auth-wrapper">
+
+<div class="auth-card">
+<h2>Create Account</h2>
+
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email Address">
+<input id="password" type="password" placeholder="Password">
+
+<select id="role">
+<option value="farmer">Register as Farmer</option>
+<option value="buyer">Register as Buyer</option>
+</select>
+
+<button onclick="register()">Register</button>
+
+<p>Already registered? <a href="/auth/login.html">Login here</a></p>
+<p><a href="/">⬅ Back to Home</a></p>
+
+</div>
+
+</div>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

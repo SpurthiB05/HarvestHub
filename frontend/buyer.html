@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<script>
+if(!localStorage.getItem("user_id")){
+window.location.href="/auth/login.html";
+}
+</script>
+
+<h2>Marketplace</h2>
+
+<div id="products" class="product-grid"></div>
+
+<button onclick="logout()">Logout</button>
+
+<script src="/js/buyer.js"></script>
+<script src="/js/main.js"></script>
+
+</body>
+</html>

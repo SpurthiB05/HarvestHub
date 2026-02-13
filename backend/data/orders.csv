@@ -1,0 +1,29 @@
+import csv
+from multiprocessing import Pool
+from collections import defaultdict
+
+def process_location_orders(rows):
+    location = rows[0][2]
+    order_count = len(rows)
+    return location, order_count
+
+def get_delivery_plan():
+    location_groups = defaultdict(list)
+
+    with open('backend/data/orders.csv', 'r') as file:
+        reader = csv.reader(file)
+        for row in reader:
+            location_groups[row[2]].append(row)
+
+    if not location_groups:
+        return []
+
+    with Pool() as pool:
+        results = pool.map(process_location_orders, location_groups.values())
+
+    return results
+Bharath,Paddy,Eturnagaraam,2026-02-06 10:39:40.342153
+Spurthi,Wheat,Mangapet,2026-02-06 10:39:58.065113
+Rajitha,Mirchi,Warangal,2026-02-06 10:43:11.934982
+Sai,janumu,hyd,2026-02-06 10:46:51.416808
+Sai,janumu,hyd,2026-02-06 15:36:45.881311
