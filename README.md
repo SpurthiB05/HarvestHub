@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## Day 1 Created Structure 
 HarvestHub
 ├── README.md
@@ -30,3 +31,6 @@ HarvestHub
 ## Day 2 – HPC Concept
 
 HarvestHub uses High Performance Computing (HPC) concepts to process large-scale agricultural data efficiently. Crop data is divided by region and processed in parallel using multiple CPU cores to optimize pricing, forecast demand, and improve delivery planning.
+=======
+# HarvestHub
+>>>>>>> d0277ead30dfeda3566d6c8caba6fa86f546df63
